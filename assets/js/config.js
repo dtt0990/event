@@ -11,6 +11,15 @@ export const SITE = {
   newYear: '2027-02-06T00:00:00+07:00'
 };
 
+/* Góp ý gửi thẳng về email: dán địa chỉ web app Google Apps Script vào endpoint (xem tools/feedback-email.gs).
+   Bản xem trước trên Claude chưa gửi email được vì trình duyệt chặn kết nối ra ngoài, góp ý vẫn được lưu vào kho dữ liệu. */
+/* Hình minh họa đã có trong assets/illus (tên file không có đuôi .webp). Thêm tên vào đây khi có hình mới. */
+export const ILLUS = [
+  'game-boc-tham', 'game-den-long', 'game-do-vui', 'game-guong-mat', 'game-hai-loc', 'game-o-chu', 'game-rut-bao', 'game-thanh-lap', 'game-thiep-83', 'game-vong-quay', 'game-xin-chu', 'sec-calendar', 'sec-contact', 'sec-design', 'sec-ecard', 'sec-feedback', 'sec-gallery', 'sec-game', 'sec-lixi'
+];
+
+export const FEEDBACK = { endpoint: '', email: 'thanh.dt@thttextile.com.vn' };
+
 export const CONTACT = {
   name: 'Thanh Đoàn',
   role: { vi: 'Phòng Marketing THTTEX', en: 'THTTEX Marketing Department' },
@@ -34,8 +43,8 @@ export const DESIGNS = [
     id: 'lx27-01', code: 'LX27 01', group: 'red',
     name: { vi: 'Vòng Tròn Thịnh Vượng', en: 'Circle of Prosperity' },
     meaning: {
-      vi: 'Những vòng chỉ vàng nối nhau không dứt quanh biểu tượng tám cánh, như một năm tròn đầy và chặng đường phát triển bền vững cứ thế tiếp nối.',
-      en: 'Unbroken rings of golden thread circle an eight point emblem, like a year that comes full circle and a path of steady growth that keeps moving forward.'
+      vi: 'Sợi chỉ vàng đi một vòng rồi trở về bên biểu tượng tám cánh. Như người đi xa về kịp bữa cơm tất niên, có mặt đông đủ là thấy năm đã tròn.',
+      en: 'A golden thread circles back to the eight-pointed emblem. Like a traveller home in time for the year’s last family meal, it completes the circle.'
     },
     motif: {
       vi: 'Vòng chỉ vàng, biểu tượng tám cánh, cành mai vàng, mây cát tường và sóng nước ở chân bao. Nắp vòm mang biểu tượng tám cánh.',
@@ -59,8 +68,8 @@ export const DESIGNS = [
     id: 'lx27-02', code: 'LX27 02', group: 'red',
     name: { vi: 'Sợi Lụa Kết Nối', en: 'Threads of Connection' },
     meaning: {
-      vi: 'Những dải lụa vàng đan vào nhau như sợi dệt, nhắc về sự gắn bó lâu bền giữa THTTEX với khách hàng và đối tác.',
-      en: 'Golden ribbons interlaced like woven threads, a nod to the lasting bond between THTTEX, its customers and its partners.'
+      vi: 'Sợi dọc đan cùng sợi ngang mới thành tấm vải. Cảm ơn từng anh chị em THTTEX đã cùng nhau làm việc, đỡ đần nhau lúc bận rộn và chia nhau niềm vui khi xong việc.',
+      en: 'Warp and weft come together to make a fabric. Thank you to everyone at THTTEX for lending a hand on busy days and sharing the joy of a job well done.'
     },
     motif: {
       vi: 'Dải lụa vàng đan chéo, đường viền hoa, sóng nước. Logo THTTEX giữ màu thương hiệu ở cả hai mặt.',
@@ -84,8 +93,8 @@ export const DESIGNS = [
     id: 'lx27-03', code: 'LX27 03', group: 'red',
     name: { vi: 'Mai Vàng Phú Quý', en: 'Blooming Fortune' },
     meaning: {
-      vi: 'Mai vàng nở rộ trong khung hồi văn, gửi lời chúc một năm đủ đầy và may mắn ngay từ những ngày đầu xuân.',
-      en: 'Golden apricot blossoms in full bloom inside a classic fretwork frame, wishing a year of plenty and good luck from its very first days.'
+      vi: 'Chỉ cần một nụ mai hé vàng là trong nhà đã có Tết. Xin gửi bạn cả một cành mai nở rộ, mong niềm vui cũng theo nhau ghé cửa suốt năm.',
+      en: 'One yellow apricot bud opening at home is enough to announce Tết. Here’s a whole branch in bloom, with a wish that joy keeps knocking all year.'
     },
     motif: {
       vi: 'Nhánh mai vàng nổi, khung hồi văn, vòng đan nan quanh logo vàng. Nắp vòm đan nan với nút thắt may mắn.',
@@ -109,8 +118,8 @@ export const DESIGNS = [
     id: 'lx27-04', code: 'LX27 04', group: 'red',
     name: { vi: 'Hoa Đào Đón Lộc', en: 'Peach Blossom Fortune' },
     meaning: {
-      vi: 'Đóa đào lớn ôm đồng tiền vàng nơi nhụy, dải lụa vàng uốn quanh, mang lời chúc tài lộc và niềm vui sum vầy ngày Tết.',
-      en: 'A great peach blossom cradles a golden coin at its heart, wrapped in a flowing ribbon, wishing good fortune and the joy of reunion at Tết.'
+      vi: 'Giữa những cánh đào là một đồng tiền vàng. Lộc đầu năm đôi khi giản dị lắm, là được ngồi bên nhau, kể tiếp câu chuyện còn dang dở từ Tết trước.',
+      en: 'A gold coin nestles among peach petals. Sometimes good fortune is as simple as sitting together again, picking up a story left unfinished last Tết.'
     },
     motif: {
       vi: 'Đóa đào lớn với đồng tiền ở nhụy, nhành đào nhỏ, dải lụa vàng, góc hồi văn. Nắp vòm điểm một bông đào.',
@@ -134,8 +143,8 @@ export const DESIGNS = [
     id: 'lx27-05', code: 'LX27 05', group: 'jade',
     name: { vi: 'Nút Thắt Cát Tường', en: 'Knot of Blessings' },
     meaning: {
-      vi: 'Nút thắt may mắn kết từ những dải xanh ngọc mềm mại, chúc mọi mối quan hệ thêm bền chặt và mọi việc hanh thông trong năm mới.',
-      en: 'A lucky knot tied from soft jade ribbons, wishing stronger bonds and smooth paths in every undertaking this new year.'
+      vi: 'Những dải lụa xanh ngọc mềm mại đan thành một nút thắt bền chặt. Mong năm nay, dù bận đến đâu, mình vẫn dành được thời gian cho nhau.',
+      en: 'Soft jade ribbons form a lasting knot. However busy the year gets, may we always find time for one another.'
     },
     motif: {
       vi: 'Nút thắt cát tường có tua rua, các lớp sóng xanh ngọc xếp tầng, nụ hoa trắng. Mặt sau là sóng xanh và đường chỉ mảnh.',
@@ -159,8 +168,8 @@ export const DESIGNS = [
     id: 'lx27-06', code: 'LX27 06', group: 'jade',
     name: { vi: 'Ngọc Bích Vàng Son', en: 'Emerald and Gold' },
     meaning: {
-      vi: 'Mặt trời trống đồng tỏa sáng trên nền ngọc bích, dải lụa vàng cùng nhành mai gợi một mùa xuân sung túc và bản sắc Việt đầy tự hào.',
-      en: 'A bronze drum sun shines over deep emerald, with golden ribbons and apricot blossoms evoking a prosperous spring and proud Vietnamese heritage.'
+      vi: 'Mặt trời trên trống đồng tỏa những tia vàng trên nền ngọc bích. Bên nhành mai thân thuộc, nét xưa ấy mang theo một chút Tết quê nhà đến người nhận.',
+      en: 'The sun of a Vietnamese bronze drum casts golden rays across jade. Beside a familiar apricot sprig, it brings a little of home to whoever opens the envelope.'
     },
     motif: {
       vi: 'Mặt trời trống đồng, dải lụa vàng, mai vàng, mây cát tường và sóng nước. Nắp vòm mang mặt trời nhỏ.',
@@ -184,8 +193,8 @@ export const DESIGNS = [
     id: 'lx27-07', code: 'LX27 07', group: 'night',
     name: { vi: 'Pháo Hoa Giao Thừa', en: "New Year's Eve Fireworks" },
     meaning: {
-      vi: 'Chùm pháo hoa kết từ những dải lụa vàng, bạc và đỏ bừng sáng giữa nền xanh đêm, như khoảnh khắc giao thừa mở ra một năm rực rỡ.',
-      en: 'A burst of gold, silver and red ribbons lights up the midnight blue, like the stroke of midnight opening a brilliant year.'
+      vi: 'Những dải lụa vàng, bạc và đỏ bung thành pháo hoa trên nền trời đêm. Giao thừa vừa điểm, bạn muốn quay sang chúc Tết ai đầu tiên?',
+      en: 'Gold, silver and red silk burst into fireworks against a midnight sky. As the clock strikes twelve, who will you turn to first to wish a happy Tết?'
     },
     motif: {
       vi: 'Pháo hoa bằng dải lụa vàng, bạc, đỏ quanh đồng tiền. Nắp vòm và góc dưới mặt sau có tia pháo nhỏ.',
@@ -209,8 +218,8 @@ export const DESIGNS = [
     id: 'lx27-08', code: 'LX27 08', group: 'night',
     name: { vi: 'Sợi Xanh Vươn Xa', en: 'Weave of Tomorrow' },
     meaning: {
-      vi: 'Sắc xanh biển và xanh lá đan thành nút thắt bên vòng hồi văn, gửi lời chúc một năm vững vàng và một tương lai xanh cùng THTTEX.',
-      en: 'Ocean blue and leaf green threads tie into a knot beside a fretwork ring, wishing a steady year and a greener future shared with THTTEX.'
+      vi: 'Sợi xanh biển đan cùng sợi xanh lá, mỗi sợi vẫn giữ màu riêng. Chúc mỗi người ở THTTEX tìm thấy cách của mình để cùng dệt nên một tương lai xanh.',
+      en: 'Blue and green threads intertwine, each keeping its own colour. May everyone at THTTEX find their own way to weave a greener future together.'
     },
     motif: {
       vi: 'Dải sợi xanh dương và xanh lá đan thành nút, vòng hồi văn, logo THTTEX màu trắng. Mặt sau lặp lại dải sợi ở góc dưới.',
@@ -234,8 +243,8 @@ export const DESIGNS = [
     id: 'lx27-09', code: 'LX27 09', group: 'sky',
     name: { vi: 'Én Báo Xuân Sang', en: 'Swallows of Spring' },
     meaning: {
-      vi: 'Đôi chim én bay giữa sóng xanh và hoa trắng, báo tin xuân về và chúc mỗi người một năm nhẹ nhàng, thênh thang.',
-      en: 'Swallows glide over blue waves and white blossoms, bringing news of spring and wishing everyone a light, open year ahead.'
+      vi: 'Đôi én lướt qua cành hoa mơ trắng, bên dưới là từng lớp sóng xanh. Mong bạn bước vào năm mới với lòng nhẹ tênh như cánh én vừa chạm gió.',
+      en: 'Two swallows skim past white plum blossoms above layers of blue waves. May you greet the year as lightly as a swallow catching the breeze.'
     },
     motif: {
       vi: 'Chim én, hoa mơ trắng, sóng xanh nhiều lớp có viền vàng mảnh. Mặt sau là nhành hoa và sóng ở nửa dưới.',
@@ -259,8 +268,8 @@ export const DESIGNS = [
     id: 'lx27-10', code: 'LX27 10', group: 'sky',
     name: { vi: 'Chân Trời Tươi Mới', en: 'Fresh Horizon' },
     meaning: {
-      vi: 'Dải xanh lá vắt ngang những lớp sóng xanh, đôi én tung cánh về phía trước, như một khởi đầu tươi mới cho hành trình phát triển xanh.',
-      en: 'A green ribbon sweeps across layers of blue waves as swallows fly ahead, a fresh start for a journey of green growth.'
+      vi: 'Một dải xanh non vắt qua sóng nước, dẫn mắt về phía đôi én đang bay. Chúc những dự định bạn ấp ủ từ năm cũ có dịp vươn xa trong mùa xuân này.',
+      en: 'A fresh green ribbon crosses the waves towards two swallows in flight. May the plans you’ve been quietly nurturing take wing this spring.'
     },
     motif: {
       vi: 'Chim én, hoa trắng, dải xanh lá và những lớp sóng xanh trong suốt. Mặt sau trắng với sóng xanh ở góc dưới.',
@@ -279,6 +288,82 @@ export const DESIGNS = [
     front: P('10') + '-front.jpg', back: P('10') + '-back.jpg', art: P('10') + '-2d.jpg',
     flap: { s: -0.027, d: 0.222, m: 0.017, shape: 'arc' }, patch: [0.2, 0.52, 0.4, 0.12],
     palette: ['#e5f2f8', '#99dbee', '#49c2e2', '#0886cb']
+  },
+  /* PHIÊN BẢN ĐẶC BIỆT 2027: chỉ xem 3D, không có bản in 2D trên web */
+  {
+    id: 'lx27-11', code: 'LX27 11', group: 'special', special: true,
+    name: { vi: 'Én Liệng Sắc Xuân', en: 'Swallows in Spring Aqua' },
+    meaning: {
+      vi: 'Đôi én chao nghiêng trên những lớp sóng xanh, mang theo lời chúc mừng năm mới viết tay. Sắc xanh năm 2027 nhẹ như một buổi sáng đầu xuân, ai mở bao cũng thấy lòng thư thái.',
+      en: 'Two swallows tilt above soft aqua waves, carrying a handwritten New Year greeting. The 2027 colour feels like an early spring morning, calm and light for whoever opens it.'
+    },
+    motif: {
+      vi: 'Chim én, chữ Chúc Mừng Năm Mới viết tay, pháo hoa trắng, hoa đào hồng và sóng xanh. Nắp vòm điểm một chùm pháo hoa.',
+      en: 'Swallows, a handwritten New Year greeting, white fireworks, pink peach blossoms and aqua waves. A firework burst on the arched flap.'
+    },
+    layout: {
+      vi: 'Logo ở trên cùng, lời chúc và đôi én ở giữa, hoa đào và sóng xanh ôm chân bao. Mặt sau để trơn, chỉ điểm một nhành đào ở góc dưới.',
+      en: 'The logo sits at the top, with the greeting and swallows in the middle and blossoms and waves along the base. The back stays plain apart from a sprig in the lower corner.'
+    },
+    finish: {
+      vi: 'In màu xanh năm 2027 trên nền giấy mịn. Chữ chúc in đỏ, pháo hoa in trắng.',
+      en: 'Printed in the 2027 aqua on smooth paper. Red greeting, white fireworks.'
+    },
+    tags: { vi: ['Màu năm 2027', 'Chim én', 'Hoa đào'], en: ['2027 colour', 'Swallows', 'Peach blossom'] },
+    music: 'assets/audio/lx09.mp3', musicName: { vi: 'Én liệng', en: 'Swallow Flight' },
+    front: P('11') + '-front.jpg', back: P('11') + '-back.jpg',
+    flap: { s: 0.02, d: 0.16, m: 0.017, shape: 'arc' }, patch: [0.15, 0.32, 0.7, 0.14],
+    palette: ['#8fe3e0', '#3cc6c4', '#1b5fa8', '#e0393e']
+  },
+  {
+    id: 'lx27-12', code: 'LX27 12', group: 'special', special: true,
+    name: { vi: 'Nút Thắt Ngọc Lam', en: 'Aqua Knot of Blessings' },
+    meaning: {
+      vi: 'Nút thắt cát tường kết từ dải lụa xanh viền vàng, bên cạnh nét chữ Tết mềm mại. Mong những mối gắn bó ở THTTEX năm nay thêm bền, gặp việc khó vẫn có người cùng gỡ.',
+      en: 'An auspicious knot tied in gold edged aqua silk sits beside a flowing Tết script. May the bonds at THTTEX grow stronger this year, with someone always there to help untie a knotty problem.'
+    },
+    motif: {
+      vi: 'Nút thắt cát tường có tua rua, chữ Tết nhũ vàng, hoa mơ trắng, sóng lượn và hoa văn sóng nước. Nắp vòm mang nút thắt nhỏ.',
+      en: 'An auspicious knot with a tassel, a gold Tết script, white plum blossoms, flowing waves and a wave pattern. A small knot on the arched flap.'
+    },
+    layout: {
+      vi: 'Nút thắt treo giữa thân trước, chữ Tết ở góc phải. Hai góc trên cắt vát. Mặt sau là sóng lượn và một nhành hoa mơ.',
+      en: 'The knot hangs at the centre of the front with the Tết script on the right. The top corners are cut away. The back carries waves and a plum sprig.'
+    },
+    finish: {
+      vi: 'Ép kim vàng cho viền nút thắt, chữ Tết và đường sóng. Bế cắt vát hai góc trên.',
+      en: 'Gold foil for the knot outline, Tết script and wave lines. Die cut top corners.'
+    },
+    tags: { vi: ['Màu năm 2027', 'Nút thắt', 'Ép kim vàng'], en: ['2027 colour', 'Lucky knot', 'Gold foil'] },
+    music: 'assets/audio/lx05.mp3', musicName: { vi: 'Ngọc xuân', en: 'Jade Spring' },
+    front: P('12') + '-front.jpg', back: P('12') + '-back.jpg',
+    flap: { s: 0, d: 0.22, m: 0.017, shape: 'arc' }, patch: [0.15, 0.32, 0.7, 0.14],
+    palette: ['#bfeceb', '#5fd0cc', '#d6a645', '#ffffff']
+  },
+  {
+    id: 'lx27-13', code: 'LX27 13', group: 'special', special: true,
+    name: { vi: 'Vòng Sóng Đón Xuân', en: 'Spring Wave' },
+    meaning: {
+      vi: 'Một vòng sóng xanh cuộn tròn ôm lấy lời chúc năm mới, hoa mơ trắng nở hai bên. Năm 2027, chúc mọi việc của bạn trôi chảy như dòng nước và luôn có lối để đi tiếp.',
+      en: 'A curling aqua wave wraps around a New Year greeting, with white plum blossoms on either side. In 2027, may everything flow for you like water and always find its way forward.'
+    },
+    motif: {
+      vi: 'Vòng sóng cuộn, chữ Chúc Mừng Năm Mới và Tết 2027, hoa mơ trắng, pháo hoa nhũ vàng và hoa văn sóng nước. Nắp vòm điểm một nhành hoa mơ.',
+      en: 'A curling wave, a New Year greeting with Tết 2027, white plum blossoms, gold fireworks and a wave pattern. A plum sprig on the arched flap.'
+    },
+    layout: {
+      vi: 'Vòng sóng đặt giữa thân trước, logo ở phía trên, hoa mơ ở hai góc chéo. Mặt sau để thoáng với sóng ở chân bao.',
+      en: 'The wave ring sits at the centre of the front with the logo above and blossoms in opposite corners. The back stays open with waves along the base.'
+    },
+    finish: {
+      vi: 'In màu xanh năm 2027. Ép kim vàng mảnh cho pháo hoa, nhụy hoa và đường sóng.',
+      en: 'Printed in the 2027 aqua. Fine gold foil for the fireworks, stamens and wave lines.'
+    },
+    tags: { vi: ['Màu năm 2027', 'Sóng nước', 'Hoa mơ'], en: ['2027 colour', 'Waves', 'Plum blossom'] },
+    music: 'assets/audio/lx10.mp3', musicName: { vi: 'Chân trời', en: 'Horizon' },
+    front: P('13') + '-front.jpg', back: P('13') + '-back.jpg',
+    flap: { s: 0.005, d: 0.225, m: 0.017, shape: 'arc' }, patch: [0.15, 0.32, 0.7, 0.14],
+    palette: ['#c9f0f0', '#4ccac8', '#d9b257', '#ffffff']
   }
 ];
 
@@ -286,7 +371,8 @@ export const GROUPS = {
   red: { vi: 'Đỏ son', en: 'Vermilion' },
   jade: { vi: 'Xanh ngọc', en: 'Jade' },
   night: { vi: 'Xanh đêm', en: 'Midnight' },
-  sky: { vi: 'Xanh trời', en: 'Sky' }
+  sky: { vi: 'Xanh trời', en: 'Sky' },
+  special: { vi: 'Phiên bản đặc biệt 2027', en: '2027 Special Edition' }
 };
 
 /* Lời chúc trên tấm thiệp bên trong bao */

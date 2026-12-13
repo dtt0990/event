@@ -6,11 +6,11 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const PI = Math.PI, T = 0.014;
 
-export function createViewer(host, { reduce = false, card, onOpen = () => {}, onSting = () => {} }) {
+export function createViewer(host, { reduce = false, card, onOpen = () => {}, onSting = () => {}, hero = false }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NoToneMapping;
   host.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -20,9 +20,10 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.rotateSpeed = .8;
   renderer.domElement.style.touchAction = 'pan-y';
 
-  scene.add(new THREE.AmbientLight(0xfff1e0, .35));
-  const key = new THREE.DirectionalLight(0xfff0dc, 1.6); key.position.set(2.5, 3, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffd7a0, .9); rim.position.set(-3, 1.5, -3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(2.5, 3, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, .35); fill.position.set(-1.5, -1.2, 3); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, .5); rim.position.set(-3, 1.5, -3); scene.add(rim);
   const glint = new THREE.PointLight(0xfff2cc, 6, 6, 1.6); scene.add(glint);
   const aniso = renderer.capabilities.getMaxAnisotropy();
   const root = new THREE.Group(), env = new THREE.Group(); root.add(env); scene.add(root);
@@ -32,8 +33,12 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
   shadow.rotation.x = -PI / 2; scene.add(shadow);
 
-  const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: 1, metalness: 1 }, o));
-  const frontMat = std({}), backMat = std({}), flapOut = std({ side: THREE.BackSide }), flapIn = std({ metalness: 0, roughness: .9 });
+  /* Vân giấy mịn để bề mặt bao trông như giấy mỹ thuật thật */
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+  { const g = gc.getContext('2d'), im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = 118 + Math.random() * 20 + (Math.random() < .04 ? 30 : 0); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+  const grain = new THREE.CanvasTexture(gc); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(3, 6);
+  const std = o => new THREE.MeshPhysicalMaterial(Object.assign({ roughness: 1, metalness: 1, bumpMap: grain, bumpScale: .55, clearcoat: .06, clearcoatRoughness: .7, sheen: 0, envMapIntensity: .55 }, o));
+  const frontMat = std({}), backMat = std({}), flapOut = std({ side: THREE.BackSide }), flapIn = std({ metalness: 0, roughness: .9, clearcoat: 0 });
   const edgeMat = new THREE.MeshStandardMaterial({ color: '#a3161c', roughness: .85, metalness: 0 });
   const body = new THREE.Mesh(new THREE.BufferGeometry(), [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat]); env.add(body);
   const pivot = new THREE.Group(); env.add(pivot);
@@ -42,7 +47,7 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   const cardFront = std({ metalness: 0, roughness: .9, envMapIntensity: .45 }), cardBack = std({ metalness: 0, roughness: .7, side: THREE.BackSide });
   const cardGeo = new THREE.PlaneGeometry(1, 1); cardG.add(new THREE.Mesh(cardGeo, cardFront), new THREE.Mesh(cardGeo, cardBack));
 
-  const st = { flap: 0, card: 0, spin: 0, auto: !reduce, petals: !reduce, open: false, busy: false, pauseUntil: 0, zoom: 1, active: true };
+  const st = { flap: 0, card: 0, spin: 0, auto: !reduce, petals: !reduce && !hero, tx: 0, ty: 0, tiltX: 0, tiltY: 0, open: false, busy: false, pauseUntil: 0, zoom: 1, active: true };
   let cur = null;
 
   function flapY(u, F, asp) {
@@ -104,24 +109,28 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   const cc = document.createElement('canvas'), cb = document.createElement('canvas');
   const cardTexF = new THREE.CanvasTexture(cc), cardTexB = new THREE.CanvasTexture(cb);
   cardTexF.colorSpace = cardTexB.colorSpace = THREE.SRGBColorSpace; cardFront.map = cardTexF; cardBack.map = cardTexB;
+  let wish = '';
+  function wrap(g, text, maxW) { const words = text.split(' '), lines = []; let line = ''; for (const w of words) { const tt = line ? line + ' ' + w : w; if (g.measureText(tt).width > maxW && line) { lines.push(line); line = w; } else line = tt; } if (line) lines.push(line); return lines; }
   function drawCard() {
     if (!cur) return;
     const w = 720, h = Math.round(w * cur.aspect * .8 / .84), C = card();
     if (cc.width !== w || cc.height !== h) { cardTexF.dispose(); cardTexB.dispose(); }
     cc.width = cb.width = w; cc.height = cb.height = h;
     let g = cc.getContext('2d');
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#f3e4c8'); bg.addColorStop(1, '#e6cfa6'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#fbecd0'); bg.addColorStop(1, '#efd3a2'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#b8882f'; g.lineWidth = 6; g.strokeRect(28, 28, w - 56, h - 56); g.lineWidth = 2; g.strokeRect(44, 44, w - 88, h - 88);
-    g.textAlign = 'center';
-    const font = (t, max, f) => { let s = max; do { g.font = f.replace('S', s + 'px'); } while (g.measureText(t).width > w - 150 && (s -= 2) > 10); };
-    font(C.top, 58, '600 S "Be Vietnam Pro",sans-serif'); g.fillStyle = '#9a6f1f'; g.fillText(C.top, w / 2, h * .2);
-    font(C.big, 150, '700 S "Playfair Display",Georgia,serif'); g.fillStyle = '#9b1218'; g.fillText(C.big, w / 2, h * .36);
-    g.strokeStyle = '#b8882f'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * .3, h * .42); g.lineTo(w * .7, h * .42); g.stroke();
-    g.fillStyle = '#b8882f'; g.beginPath(); g.arc(w / 2, h * .42, 7, 0, 7); g.fill();
-    font(C.l1.length > C.l2.length ? C.l1 : C.l2, 84, '600 S "Playfair Display",Georgia,serif'); g.fillStyle = '#3a1012'; g.fillText(C.l1, w / 2, h * .53); g.fillText(C.l2, w / 2, h * .61);
-    font(C.year, 36, '500 S "Be Vietnam Pro",sans-serif'); g.fillStyle = '#7d5a4c'; g.fillText(C.year, w / 2, h * .79);
-    g.font = '700 36px "Be Vietnam Pro",sans-serif'; g.fillStyle = '#9b1218'; g.fillText('THTTEX', w / 2, h * .86);
-    g.font = '500 22px "Be Vietnam Pro",sans-serif'; g.fillStyle = '#9a6f1f'; g.fillText('Be Ready Be Green', w / 2, h * .9);
+    g.textAlign = 'center'; const F = '"Be Vietnam Pro",system-ui,sans-serif';
+    g.font = `700 ${C.big ? 34 : 40}px ${F}`; g.fillStyle = C.big ? '#a3771f' : '#b3121b'; g.fillText(C.top, w / 2, h * (C.big ? .14 : .22));
+    if (C.big) { g.font = `800 96px ${F}`; g.fillStyle = '#b3121b'; g.fillText(C.big, w / 2, h * .25); }
+    g.strokeStyle = '#b8882f'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * .3, h * .3); g.lineTo(w * .7, h * .3); g.stroke();
+    g.fillStyle = '#b8882f'; g.beginPath(); g.arc(w / 2, h * .3, 7, 0, 7); g.fill();
+    const text = wish || C.wish; let size = 58, lines;
+    do { g.font = `600 ${size}px ${F}`; lines = wrap(g, text, w - 170); size -= 2; } while ((lines.length * size * 1.35 > h * .38) && size > 28);
+    const lh = (size + 2) * 1.35, y0 = h * .52 - (lines.length - 1) * lh / 2; g.fillStyle = '#3a1012';
+    lines.forEach((ln, i) => g.fillText(ln, w / 2, y0 + i * lh));
+    g.font = `500 32px ${F}`; g.fillStyle = '#7d5a4c'; g.fillText(C.year, w / 2, h * .8);
+    g.font = `800 38px ${F}`; g.fillStyle = '#b3121b'; g.fillText('THTTEX', w / 2, h * .87);
+    g.font = `500 22px ${F}`; g.fillStyle = '#a3771f'; g.fillText('Be Ready Be Green', w / 2, h * .91);
     g = cb.getContext('2d'); g.fillStyle = '#a8141b'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(214,170,80,.55)'; g.lineWidth = 2;
     for (let y = 0; y < h + 60; y += 60) for (let x = (y / 60 % 2) * 45; x < w + 90; x += 90) { g.beginPath(); g.arc(x, y, 40, PI, 0); g.stroke(); g.beginPath(); g.arc(x, y, 25, PI, 0); g.stroke(); }
     cardTexF.needsUpdate = cardTexB.needsUpdate = true;
@@ -141,9 +150,9 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   function baseDist() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1; renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    if (w > 980) camera.setViewOffset(w, h, Math.min(150, w * .07), -h * .02, w, h); else camera.clearViewOffset();
+    if (w > 980 && !hero) camera.setViewOffset(w, h, Math.min(150, w * .07), -h * .02, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
-    const H = cur ? cur.aspect : 2.1, need = Math.max(H * .98, (1.7 / camera.aspect) / 2);
+    const H = cur ? cur.aspect : 2.1, need = Math.max(H * (hero ? .92 : .9), ((hero ? 1.5 : 1.6) / camera.aspect) / 2);
     return need / Math.tan(camera.fov * PI / 360);
   }
   const targetDist = () => baseDist() * (st.open ? 1.35 : 1) * st.zoom;
@@ -165,12 +174,12 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
     if (st.busy || !cur) return; st.busy = true; st.pauseUntil = Infinity;
     if (!st.open) {
       await tw('spin', near(st.spin, PI + .35), 850); await tw('flap', 1, 800);
-      st.open = true; onSting(); await Promise.all([tw('card', 1, 1100), dolly()]); await tw('spin', near(st.spin, -.3), 1000);
+      st.open = true; onSting(); await Promise.all([tw('card', 1, 1100), dolly()]); await tw('spin', near(st.spin, -.3), 1000); onOpen(true, wish);
     } else {
       await tw('spin', near(st.spin, PI + .35), 850); st.open = false;
       await Promise.all([tw('card', 0, 900), dolly()]); await tw('flap', 0, 700); await tw('spin', near(st.spin, 0), 800);
     }
-    onOpen(st.open); st.busy = false; st.pauseUntil = performance.now() + 1500;
+    if (!st.open) onOpen(false); st.busy = false; st.pauseUntil = performance.now() + 1500;
   }
   async function view(v) {
     if (st.busy) return; st.busy = true; st.pauseUntil = Infinity;
@@ -200,12 +209,14 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
     const r = renderer.domElement.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(pt, camera); if (ray.intersectObject(env, true).length) toggleOpen();
   });
+  host.addEventListener('pointermove', e => { if (e.buttons) return; const r = host.getBoundingClientRect(); st.tx = ((e.clientY - r.top) / r.height - .5) * .22; st.ty = ((e.clientX - r.left) / r.width - .5) * .3; });
+  host.addEventListener('pointerleave', () => { st.tx = st.ty = 0; });
   renderer.domElement.addEventListener('pointercancel', () => { st.pauseUntil = performance.now() + 2000; });
 
   /* Hoa mai rơi */
   const fs = new THREE.Shape();
   for (let i = 0; i <= 80; i++) { const a = i / 80 * 2 * PI, r = .55 + .45 * Math.abs(Math.cos(2.5 * a)); i ? fs.lineTo(Math.cos(a) * r, Math.sin(a) * r) : fs.moveTo(r, 0); }
-  const NP = 60, petals = new THREE.InstancedMesh(new THREE.ShapeGeometry(fs), new THREE.MeshStandardMaterial({ color: '#f5c542', emissive: '#7a4b00', emissiveIntensity: .25, roughness: .45, metalness: .3, side: THREE.DoubleSide }), NP);
+  const NP = innerWidth < 700 ? 30 : 60, petals = new THREE.InstancedMesh(new THREE.ShapeGeometry(fs), new THREE.MeshStandardMaterial({ color: '#f5c542', emissive: '#7a4b00', emissiveIntensity: .25, roughness: .45, metalness: .3, side: THREE.DoubleSide }), NP);
   const Pp = [...Array(NP)].map(() => ({ x: (Math.random() - .5) * 6, y: Math.random() * 6 - 2.5, z: -2.2 + Math.random() * 3.2, v: .18 + Math.random() * .25, ph: Math.random() * 9, s: .035 + Math.random() * .035, r: Math.random() * 9 }));
   scene.add(petals); const dm = new THREE.Object3D();
 
@@ -219,7 +230,7 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
     if (st.auto && !st.busy && now > st.pauseUntil) st.spin += dt * .45;
     if (cur) {
       env.rotation.y = st.spin; pose(); controls.target.y = cur.aspect * (-.05 + .2 * st.card);
-      const b = reduce ? 0 : Math.sin(now / 900) * .04; root.position.y = b; root.rotation.z = reduce ? 0 : Math.sin(now / 1400) * .025;
+      const b = reduce ? 0 : Math.sin(now / 900) * .04; root.position.y = b; st.tiltX += (st.tx - st.tiltX) * .06; st.tiltY += (st.ty - st.tiltY) * .06; root.rotation.x = st.tiltX; root.rotation.y = st.tiltY; root.rotation.z = reduce ? 0 : Math.sin(now / 1400) * .025;
       const k = 1 - b * 1.5; shadow.scale.set(1.9 * k, .9 * k, 1); shadow.material.opacity = .9 - b * 4;
     }
     const ga = now / 2200; glint.position.set(Math.sin(ga) * 2.2, .8 + Math.sin(ga * .7) * .8, 1.6 + Math.cos(ga) * .6);
@@ -237,7 +248,7 @@ export function createViewer(host, { reduce = false, card, onOpen = () => {}, on
   requestAnimationFrame(frame);
 
   return {
-    show, toggleOpen, view, drawCard,
+    show, toggleOpen, view, drawCard, setWish(t) { wish = t; drawCard(); }, get current() { return cur; },
     get open() { return st.open; }, get busy() { return st.busy; },
     get auto() { return st.auto; }, set auto(v) { st.auto = v; st.pauseUntil = 0; },
     get petals() { return st.petals; }, set petals(v) { st.petals = v; },
