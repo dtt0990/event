@@ -18,7 +18,7 @@ export const ILLUS = [
   'game-boc-tham', 'game-den-long', 'game-do-vui', 'game-guong-mat', 'game-hai-loc', 'game-o-chu', 'game-rut-bao', 'game-thanh-lap', 'game-thiep-83', 'game-vong-quay', 'game-xin-chu', 'sec-calendar', 'sec-contact', 'sec-design', 'sec-ecard', 'sec-feedback', 'sec-gallery', 'sec-game', 'sec-lixi'
 ];
 
-export const FEEDBACK = { endpoint: '', email: 'thanh.dt@thttextile.com.vn' };
+export const FEEDBACK = { endpoint: 'https://script.google.com/macros/s/AKfycbwIUxupNhwgCzw5KuaWpbhG56gm3cbQkIXMoS3VCe8gVLjDEthpqcQT4NmYzph46YqysA/exec', email: 'thanh.dt@thttextile.com.vn' };
 
 export const CONTACT = {
   name: 'Thanh Đoàn',
