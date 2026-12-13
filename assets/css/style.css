@@ -537,7 +537,7 @@ h1,h2,h3,h4{line-height:1.22;letter-spacing:-.01em}
 .scount{flex:none;padding:12px 14px;border:0;box-shadow:0 14px 30px -16px rgba(170,20,25,.8)}
 .scount b{font-size:30px}
 .scount a{border:0;background:linear-gradient(180deg,#fff3c4,#ffd76e);box-shadow:0 6px 12px -6px rgba(90,20,0,.5)}
-@media(max-height:760px) and (min-width:981px){.scount svg.lan{display:none}.scount b{font-size:24px;display:inline}.scount span{display:inline;margin-left:6px}.scount a{margin-top:8px;padding:6px 12px}.snav a{min-height:38px}.sglabel{margin-top:8px}}
+@media(max-height:760px) and (min-width:981px){.scount svg.lan{display:none}.scount b{font-size:24px;display:inline;margin:0 5px}.scount span{display:inline;margin-left:6px}.scount a{margin-top:8px;padding:6px 12px}.snav a{min-height:38px}.sglabel{margin-top:8px}}
 @media(max-height:620px) and (min-width:981px){.scount{display:none}}
 .topm{background:rgba(255,251,244,.9)}
 
