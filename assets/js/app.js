@@ -6,6 +6,11 @@ import { createStore } from './store.js';
 import { autoTypeset } from './typeset.js';
 import { createBrain } from './brain.js';
 
+/* Phông thư pháp Charm: tự nạp nếu index.html chưa có */
+if (![...document.querySelectorAll('link[href*="fonts.googleapis"]')].some(l => l.href.includes('Charm'))) {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap'; document.head.append(l);
+}
+
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LS = {
@@ -170,7 +175,7 @@ function renderHome() {
     <canvas class="fx" id="fx"></canvas>
     <div class="lanterns">${lantern('lg1')}${lantern('lg2')}${lantern('lg3')}</div>
     <p class="kick">${esc(H.kick)}</p>
-    <div class="bigtype"><h1 class="callig" aria-label="${esc(H.big1)} ${esc(H.big2.replace(/<[^>]+>/g, ''))}"><span class="cl c1" data-t="${esc(H.big1)}">${esc(H.big1)}</span><span class="cl c2" data-t="${esc(H.big2.replace(/<[^>]+>/g, ''))}">${H.big2}</span><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i></h1><span class="yr">${esc(H.year)}</span></div>
+    <div class="bigtype"><h1 class="callig" aria-label="${esc(H.big1)} ${esc(H.big2.replace(/<[^>]+>/g, ''))}"><span class="cl c1" data-t="${esc(H.big1)}">${esc(H.big1)}</span><span class="cl c2" data-t="${esc(H.big2.replace(/<[^>]+>/g, ''))}">${H.big2}</span><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i></h1><span class="yr" role="img" aria-label="${esc(H.year)}">${[...H.year].map((d, i) => `<b class="dg" style="--i:${i}"><span class="n" data-d="${esc(d)}">${esc(d)}</span></b>`).join('')}</span></div>
     <div class="hstage" id="hstage"></div>
     <div class="hbottom">
       <p class="lead">${esc(H.lead)}</p>
