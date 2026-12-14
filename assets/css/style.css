@@ -862,3 +862,32 @@ em{padding:.2em .02em .08em;-webkit-box-decoration-break:clone;box-decoration-br
 .csep::before,.csep::after{content:"";flex:1;height:1px;background:var(--line)}
 .msg{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:600px){.fab{right:14px;bottom:14px;height:54px;padding:0 8px}.fab .fl{display:none}.fab .dot{left:auto;right:6px}.teaser{right:14px;bottom:80px}}
+
+/* ===== Số 2027: ô kính nổi khối, viền sáng kỹ thuật số chạy quanh, số lật lên ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.bigtype .yr{display:inline-flex;gap:clamp(8px,.9vw,14px);margin:clamp(8px,1.2vw,16px) 0 0 .1em;background:none;filter:none;-webkit-text-fill-color:initial;color:inherit;letter-spacing:0;perspective:700px}
+.yr .dg{position:relative;display:grid;place-items:center;width:clamp(48px,5vw,78px);height:clamp(64px,6.6vw,104px);border-radius:clamp(10px,1vw,16px);
+  font:900 clamp(40px,4.4vw,70px)/1 'Be Vietnam Pro',sans-serif;
+  background:linear-gradient(180deg,rgba(255,220,170,.16),rgba(255,220,170,.04) 49%,rgba(0,0,0,.18) 51%,rgba(60,0,6,.35)),linear-gradient(160deg,#8f0c16,#4d0409);
+  box-shadow:inset 0 0 0 1px rgba(242,193,78,.38),inset 0 1px 0 rgba(255,236,200,.35),0 2px 0 #3a0306,0 5px 0 #2a0204,0 18px 28px -10px rgba(20,0,2,.75);
+  transform:rotateX(14deg);transform-style:preserve-3d;animation:dgfloat 5s ease-in-out infinite;animation-delay:calc(var(--i) * .35s)}
+/* viền sáng chạy vòng */
+.yr .dg::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 62%,rgba(255,215,120,.15) 70%,#ffd76e 80%,#fff8e1 84%,#ffb347 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:runb 2.6s linear infinite;animation-delay:calc(var(--i) * -.65s);filter:drop-shadow(0 0 6px rgba(255,200,90,.9))}
+@keyframes runb{to{--ang:360deg}}
+/* đường chia giữa như bảng lật và lớp bóng trên */
+.yr .dg::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.45),transparent);box-shadow:0 1px 0 rgba(255,220,170,.12);pointer-events:none}
+.yr .n{display:block;background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #b06a12) drop-shadow(0 2px 0 #7a2a0c) drop-shadow(0 0 10px rgba(255,190,80,.45));
+  transform:translateZ(18px);animation:dgflip .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.1s + var(--i) * .16s)}
+@keyframes dgflip{0%{transform:translateZ(18px) rotateX(-95deg);opacity:0}100%{transform:translateZ(18px) rotateX(0);opacity:1}}
+@keyframes dgfloat{0%,100%{transform:rotateX(14deg) translateY(0)}50%{transform:rotateX(8deg) translateY(-4px)}}
+/* vạch quét sáng kiểu màn hình số */
+.yr .dg .n::after{content:attr(data-d);position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 40%,rgba(255,255,255,.85) 48%,transparent 56%);background-size:100% 260%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:scan 3.4s ease-in-out infinite;animation-delay:calc(2.4s + var(--i) * .2s)}
+.yr .n{position:relative}
+@keyframes scan{0%{background-position:0 -160%}60%,100%{background-position:0 160%}}
+@media(max-width:980px){.yr .dg{width:clamp(44px,12vw,64px);height:clamp(58px,16vw,86px);font-size:clamp(36px,10.5vw,58px)}}
+@media (prefers-reduced-motion:reduce){.yr .dg,.yr .dg::before,.yr .n,.yr .n::after{animation:none}}
+.bigtype .yr{margin-bottom:clamp(14px,1.8vw,26px)}
