@@ -1,4 +1,4 @@
-/* Kho dữ liệu chung cho website Phòng Marketing THTTEX | Sự kiện.
+/* Kho dữ liệu chung cho website Truyền thông THTTEX | Sự kiện.
    Một web app làm hai việc:
    1. Chấm sao: lưu điểm của mọi người vào trang tính "Chấm sao". Web đọc lại để ai cũng thấy cùng một bảng điểm.
       Mỗi người chỉ có một điểm cho mỗi mẫu; chấm lại thì điểm cũ được thay.
@@ -69,4 +69,11 @@ function feedback_(f) {
   sheet_(SH_FB, ['Thời gian', 'Tên', 'Mã mẫu', 'Tên mẫu', 'Số sao', 'Nội dung góp ý'])
     .appendRow([time, f.name || '', f.code || '', f.designName || '', f.stars || '', reqs.join(' | ')]);
   return json_({ ok: true });
+}
+
+/* Chạy hàm này một lần để tạo sẵn hai trang tính và cấp quyền */
+function caiDat() {
+  sheet_(SH_RATE, ['Mã mẫu', 'Người chấm', 'Số sao', 'Thời gian']);
+  sheet_(SH_FB, ['Thời gian', 'Tên', 'Mã mẫu', 'Tên mẫu', 'Số sao', 'Nội dung góp ý']);
+  MailApp.getRemainingDailyQuota();
 }
