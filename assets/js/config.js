@@ -1,10 +1,10 @@
 /* ============================================================
-   CẤU HÌNH WEBSITE | Phòng Marketing THTTEX | Sự kiện
+   CẤU HÌNH WEBSITE | Truyền thông THTTEX | Sự kiện
    Sửa file này để đổi thông tin liên hệ, thêm mẫu bao, đổi nhạc.
    ============================================================ */
 
 export const SITE = {
-  name: { vi: 'Phòng Marketing THTTEX | Sự kiện', en: 'THTTEX Marketing | Events' },
+  name: { vi: 'Truyền thông THTTEX | Sự kiện', en: 'THTTEX Communications | Events' },
   owner: 'Thanh Đoàn',
   year: 2026,
   /* Giao thừa Đinh Mùi: 0 giờ ngày 6/2/2027, giờ Việt Nam */
@@ -22,7 +22,7 @@ export const FEEDBACK = { endpoint: 'https://script.google.com/macros/s/AKfycbwI
 
 export const CONTACT = {
   name: 'Thanh Đoàn',
-  role: { vi: 'Phòng Marketing THTTEX', en: 'THTTEX Marketing Department' },
+  role: { vi: 'Truyền thông THTTEX', en: 'THTTEX Communications Department' },
   email: 'thanh.dt@thttextile.com.vn',
   phone: '0986 164 209',
   zalo: '0986164209'

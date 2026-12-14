@@ -11,7 +11,7 @@ export const T = {
     sideCountLead: 'Còn', sideCountTail: 'ngày nữa là Tết', sideCountBtn: 'Xem bao lì xì',
 
     home: {
-      kick: 'Phòng Marketing THTTEX | Sự kiện',
+      kick: 'Truyền thông THTTEX | Sự kiện',
       big1: 'Tết', big2: '<span class="nw">Đinh Mùi</span>', year: '2027',
       lead: 'Một năm cùng làm việc, có đồng nghiệp nào bạn vẫn muốn nói lời cảm ơn? Tết này, mời bạn mở một bao lì xì đón lời chúc đầu xuân rồi cùng cả nhà THTTEX chọn mẫu mình thích nhé!',
       cta1: 'Xem bao lì xì 3D', cta2: 'Xem bảng đánh giá',
@@ -38,9 +38,9 @@ export const T = {
       calendar: 'Xem tháng này cả nhà mình có hẹn gì.',
       ecard: 'Gửi một tấm thiệp Tết đến người đồng nghiệp đã giúp bạn trong năm qua.',
       gallery: 'Tìm lại một nụ cười quen trong ảnh và video từ những lần mình gặp nhau.',
-      feedback: 'Lần tới, bạn muốn chúng mình cùng làm gì? Gửi ý tưởng cho Phòng Marketing nhé.',
+      feedback: 'Lần tới, bạn muốn chúng mình cùng làm gì? Gửi ý tưởng cho Truyền thông THTTEX nhé.',
       design: 'Cần thiệp mời, phông sân khấu hay video cho sự kiện của phòng bạn? Gửi yêu cầu tại đây.',
-      contact: 'Trao đổi trực tiếp với Thanh Đoàn, Phòng Marketing THTTEX.'
+      contact: 'Trao đổi trực tiếp với Thanh Đoàn, Truyền thông THTTEX.'
     },
 
     lixi: {
@@ -54,7 +54,7 @@ export const T = {
       zin: 'Phóng to', zout: 'Thu nhỏ', spin: 'Tự xoay', petals: 'Hoa mai rơi', full: 'Toàn màn hình', prev: 'Phương án trước', next: 'Phương án sau',
       option: 'Phương án', motif: 'Họa tiết', layout: 'Bố cục', finish: 'Gợi ý gia công', palette: 'Màu chủ đạo',
       paletteNote: 'Màu trên màn hình chỉ để tham khảo. Khi in, vui lòng dùng thông số CMYK trong file gốc.',
-      printNote: 'Bạn đang xem bản mô phỏng. Liên hệ Phòng Marketing để nhận file in CMYK và file vector gốc.',
+      printNote: 'Bạn đang xem bản mô phỏng. Liên hệ Truyền thông THTTEX để nhận file in CMYK và file vector gốc.',
       view3d: 'Xem 3D', view2d: 'Bản in 2D', special: 'Phiên bản đặc biệt 2027', viewSpecial: 'Xem mẫu', swipe: 'Vuốt nhanh sang trái hoặc phải để đổi mẫu',
       colSub: 'Xoay từng mẫu để ngắm cả hai mặt hoặc chuyển sang bản in 2D để xem bố cục. Chạm vào trái tim để lưu mẫu bạn ưng ý.',
       all: 'Tất cả',
@@ -81,14 +81,14 @@ export const T = {
     assist: {
       title: 'Trợ lý THTTEX', status: 'Luôn sẵn sàng trả lời', fab: 'Hỏi trợ lý', open: 'Mở trợ lý THTTEX', ph: 'Nhập câu hỏi của bạn…',
       teaser: 'Phân vân chưa biết chọn mẫu nào? Hỏi mình nhé!',
-      hello: 'Chào bạn! Mình là trợ lý của Phòng Marketing THTTEX. Bạn có thể hỏi mình về **13 mẫu bao lì xì**, nhờ gợi ý mẫu theo người nhận, xem cách dùng web, lịch Tết, phong tục hay xin một lời chúc. Bạn muốn bắt đầu từ đâu?',
+      hello: 'Chào bạn! Mình là trợ lý của Truyền thông THTTEX. Bạn có thể hỏi mình về **13 mẫu bao lì xì**, nhờ gợi ý mẫu theo người nhận, xem cách dùng web, lịch Tết, phong tục hay xin một lời chúc. Bạn muốn bắt đầu từ đâu?',
       start: ['Gợi ý mẫu tặng khách hàng', 'Mẫu nào đang dẫn đầu?', 'Còn bao nhiêu ngày đến Tết?', 'Cho mình một lời chúc', 'Bạn làm được gì?'],
       after: ['Gợi ý mẫu cho mình', 'Cho mình một lời chúc', 'Liên hệ admin'],
       afterRate: 'Bạn còn muốn hỏi gì về các mẫu, lịch Tết hay cách dùng web không? Cứ nhắn mình nhé.',
       other: 'Hỏi câu khác', sendAdmin: 'Gửi câu hỏi cho admin', sendThis: 'Gửi câu này cho admin', cancel: 'Thôi, không gửi',
       zalo: 'Nhắn Zalo', mail: 'Gửi email', call: 'Gọi điện',
       askName: 'Bạn cho mình xin tên để anh Thanh Đoàn tiện phản hồi nhé. Bạn có thể bỏ qua nếu không muốn để tên.', noName: 'Không để tên',
-      sent: name => `Mình đã chuyển câu hỏi${name ? ' của ' + name : ''} tới anh Thanh Đoàn, Phòng Marketing. Câu trả lời chính xác sẽ được cập nhật sớm nhất. Nếu cần gấp, bạn nhắn Zalo **0986 164 209** hoặc gửi email để được phản hồi trực tiếp.`,
+      sent: name => `Mình đã chuyển câu hỏi${name ? ' của ' + name : ''} tới anh Thanh Đoàn, Truyền thông THTTEX. Câu trả lời chính xác sẽ được cập nhật sớm nhất. Nếu cần gấp, bạn nhắn Zalo **0986 164 209** hoặc gửi email để được phản hồi trực tiếp.`,
       notSent: 'Bản này chưa nối được kho dữ liệu nên mình chưa gửi được. Bạn nhắn Zalo hoặc gửi email trực tiếp cho anh Thanh Đoàn giúp mình nhé, nội dung đã được điền sẵn trong email.'
     },
     chat: {
@@ -98,7 +98,7 @@ export const T = {
       chips: ['Màu sắc', 'Họa tiết', 'Chữ và logo', 'Bố cục', 'Nhũ và gia công'], none: 'Không cần chỉnh',
       more: 'Bạn muốn chỉnh chỗ nào và chỉnh ra sao? Chẳng hạn, bạn muốn màu đỏ trầm hơn hay nhành mai nhỏ lại?',
       gotIt: 'Mình ghi lại rồi. Bạn còn muốn nhắn thêm gì không?', done: 'Xong rồi',
-      askName: 'Mình có thể ghi tên bạn vào phần góp ý để Phòng Marketing tiện trao đổi thêm không?',
+      askName: 'Mình có thể ghi tên bạn vào phần góp ý để Truyền thông THTTEX tiện trao đổi thêm không?',
       hiName: name => `Cảm ơn ${name}! Mình đã ghi tên bạn cùng lời góp ý.`,
       saved: 'Mình đã chuyển góp ý đến người phụ trách thiết kế. Cảm ơn bạn đã cùng chăm chút cho chiếc bao lì xì năm nay. Chúc bạn đón Tết thật vui!',
       savedNone: 'Cảm ơn bạn đã chấm sao. Chúc bạn một mùa Tết ấm áp bên những người mình thương!',
@@ -129,20 +129,20 @@ export const T = {
     feedback: { kick: 'Thảo luận và góp ý', title: '<span class="nw">Lần tới,</span> <em class="nw">mình thử làm gì khác?</em>', lead: 'Có tiết mục nào bạn muốn xem lại? Có điều gì khiến bạn chưa thật thoải mái? Trong lúc chờ biểu mẫu góp ý, bạn cứ nhắn trực tiếp cho Thanh Đoàn nhé.', feats: [['Góp ý sự kiện', 'Điều bạn thích và điều nên làm khác đi.'], ['Đề xuất ý tưởng', 'Trò chơi, chủ đề hay hoạt động mới.'], ['Bình chọn', 'Cùng chọn phương án cho các sự kiện sắp tới.']] },
     design: {
       kick: 'Thiết kế theo nhu cầu', title: '<span class="nw">Từ tấm thiệp mời</span> <em><span class="nw">đến lúc sân khấu</span> <span class="nw">sáng đèn</span></em>',
-      lead: 'Bạn muốn đồng nghiệp nhớ điều gì nhất sau sự kiện của phòng mình? Hãy kể cho Phòng Marketing nghe. Trong lúc chờ biểu mẫu, bạn có thể nhắn Thanh Đoàn để cùng bàn ý tưởng.',
+      lead: 'Bạn muốn đồng nghiệp nhớ điều gì nhất sau sự kiện của phòng mình? Hãy kể cho Truyền thông THTTEX nghe. Trong lúc chờ biểu mẫu, bạn có thể nhắn Thanh Đoàn để cùng bàn ý tưởng.',
       feats: [['Ấn phẩm sự kiện', 'Backdrop, standee, thiệp mời, bao lì xì, quà tặng.'], ['Ấn phẩm số', 'Banner, ảnh bìa, khung ảnh đại diện, slide.'], ['Video và hình động', 'Clip mở màn, video tổng kết, hiệu ứng trình chiếu.']],
       steps: [['Gửi yêu cầu', 'Mô tả nhu cầu, số lượng và thời hạn.'], ['Trao đổi', 'Thống nhất ý tưởng và phương án.'], ['Thiết kế', 'Nhận bản nháp và góp ý chỉnh sửa.'], ['Bàn giao', 'Nhận file hoàn chỉnh để in hoặc đăng.']], stepsTitle: 'Quy trình dự kiến'
     },
     contact: {
-      kick: 'Liên hệ', title: '<span class="nw">Nhắn</span> <em class="nw">Thanh Đoàn nhé</em>',
-      lead: 'Bạn đã chọn được mẫu lì xì hay đang ấp ủ một ý tưởng cho sự kiện sắp tới? Thanh Đoàn sẽ hỗ trợ bạn về file in, thông số kỹ thuật và các yêu cầu thiết kế.',
+      kick: 'Liên hệ', title: '<span class="nw">Nhắn</span> <em class="nw">chúng tôi nhé</em>',
+      lead: 'Bạn đã chọn được mẫu lì xì hay đang ấp ủ một ý tưởng cho sự kiện sắp tới? Chúng tôi sẽ hỗ trợ bạn về file in, thông số kỹ thuật và các yêu cầu thiết kế.',
       email: 'Email', phone: 'Điện thoại', zalo: 'Zalo', zaloBtn: 'Nhắn Zalo', mailBtn: 'Gửi email', callBtn: 'Gọi điện',
       faqTitle: 'Câu hỏi thường gặp',
-      faq: [['Làm sao để nhận file in?', 'Gửi mã mẫu, chẳng hạn LX27 03, cho Thanh Đoàn để nhận file CMYK và vector gốc.'], ['Tôi có thể dùng ảnh trên web để in ngay không?', 'Ảnh này chỉ dùng để duyệt mẫu. Hãy dùng file in chính thức từ Phòng Marketing.'], ['Muốn đổi màu hoặc sửa chữ, tôi góp ý ở đâu?', 'Chấm sao cho mẫu bạn đang xem rồi nhắn nội dung cần chỉnh trong khung chat vừa mở.']]
+      faq: [['Làm sao để nhận file in?', 'Gửi mã mẫu, chẳng hạn LX27 03, cho Thanh Đoàn để nhận file CMYK và vector gốc.'], ['Tôi có thể dùng ảnh trên web để in ngay không?', 'Ảnh này chỉ dùng để duyệt mẫu. Hãy dùng file in chính thức từ Truyền thông THTTEX.'], ['Muốn đổi màu hoặc sửa chữ, tôi góp ý ở đâu?', 'Chấm sao cho mẫu bạn đang xem rồi nhắn nội dung cần chỉnh trong khung chat vừa mở.']]
     },
     flipHint: 'Chạm để xem cách chơi',
     soonText: 'Chúng mình đang chuẩn bị những chi tiết cuối cùng. Hẹn bạn sớm trở lại!', planned: 'Dự kiến có',
-    backHome: 'Về trang chủ', contactAdmin: 'Liên hệ Phòng Marketing',
+    backHome: 'Về trang chủ', contactAdmin: 'Liên hệ Truyền thông THTTEX',
     footer: { made: 'Thiết kế và phát triển bởi', rights: 'Bảo lưu mọi quyền.', demo: 'Các mẫu lì xì đang trong giai đoạn duyệt. Bản in chính thức có thể khác hình xem trước.', admin: 'Tổng hợp góp ý' },
     wishes: [
       'Chúc bạn một năm đi đâu cũng bình an, về nhà luôn có người đợi cửa.',
@@ -168,7 +168,7 @@ export const T = {
     sideCountLead: 'Days until Tết', sideCountTail: '', sideCountBtn: 'See the envelopes',
 
     home: {
-      kick: 'THTTEX Marketing | Events',
+      kick: 'THTTEX Communications | Events',
       big1: 'Lunar', big2: '<span class="nw">New Year</span>', year: '2027',
       lead: 'Think of a colleague you’ve been meaning to thank this year. Open a lucky envelope for a Tết wish, then join the rest of the THTTEX team in choosing a favourite!',
       cta1: 'View envelopes in 3D', cta2: 'View ratings',
@@ -195,9 +195,9 @@ export const T = {
       calendar: 'See what’s coming up this month.',
       ecard: 'Send a Tết card to a colleague who made a difference to your year.',
       gallery: 'Find a familiar smile in photos and videos from past gatherings.',
-      feedback: 'What would you like us to do together next time? Share your ideas with Marketing.',
+      feedback: 'What would you like us to do together next time? Share your ideas with the Communications team.',
       design: 'Need invitations, a stage backdrop or a video for your team’s event? Send a request here.',
-      contact: 'Get in touch with Thanh Đoàn from THTTEX Marketing.'
+      contact: 'Get in touch with Thanh Đoàn from THTTEX Communications.'
     },
 
     lixi: {
@@ -211,7 +211,7 @@ export const T = {
       zin: 'Zoom in', zout: 'Zoom out', spin: 'Auto rotate', petals: 'Falling blossoms', full: 'Full screen', prev: 'Previous design', next: 'Next design',
       option: 'Design', motif: 'Motifs', layout: 'Layout', finish: 'Suggested finishing', palette: 'Key colours',
       paletteNote: 'Screen colours are a guide only. For printing, use the CMYK values in the original file.',
-      printNote: 'This is a preview. Contact Marketing for the CMYK print file and original vector artwork.',
+      printNote: 'This is a preview. Contact the Communications team for the CMYK print file and original vector artwork.',
       view3d: 'View in 3D', view2d: 'Print artwork', special: '2027 Special Edition', viewSpecial: 'View design', swipe: 'Flick left or right to change design',
       colSub: 'Turn each envelope to see both sides or switch to the 2D preview to check the layout. Tap the heart to save a favourite.',
       all: 'All',
@@ -238,14 +238,14 @@ export const T = {
     assist: {
       title: 'THTTEX Assistant', status: 'Here to help', fab: 'Ask me', open: 'Open the THTTEX assistant', ph: 'Type your question…',
       teaser: 'Not sure which design to pick? Ask me!',
-      hello: 'Hello! I am the THTTEX Marketing assistant. Ask me about the **13 envelope designs**, get a suggestion for whoever you are giving to, learn how the site works, check Tết dates and customs, or ask for a wish. Where shall we start?',
+      hello: 'Hello! I am the THTTEX Communications assistant. Ask me about the **13 envelope designs**, get a suggestion for whoever you are giving to, learn how the site works, check Tết dates and customs, or ask for a wish. Where shall we start?',
       start: ['Suggest a design for clients', 'Which design is leading?', 'How many days until Tết?', 'Give me a wish', 'What can you do?'],
       after: ['Suggest a design', 'Give me a wish', 'Contact the admin'],
       afterRate: 'Anything else about the designs, Tết dates or the site? Just ask.',
       other: 'Ask something else', sendAdmin: 'Send my question to the admin', sendThis: 'Send this to the admin', cancel: 'Never mind',
       zalo: 'Zalo', mail: 'Email', call: 'Call',
       askName: 'May I have your name so Thanh Đoàn can reply? You can skip this if you prefer.', noName: 'Skip',
-      sent: name => `I have passed your question${name ? ', ' + name + ',' : ''} to Thanh Đoàn in Marketing. An accurate answer will follow as soon as possible. If it is urgent, message Zalo **0986 164 209** or send an email for a direct reply.`,
+      sent: name => `I have passed your question${name ? ', ' + name + ',' : ''} to Thanh Đoàn in Communications. An accurate answer will follow as soon as possible. If it is urgent, message Zalo **0986 164 209** or send an email for a direct reply.`,
       notSent: 'This copy is not connected to the data store, so I could not send it. Please message Thanh Đoàn on Zalo or by email; the email is pre-filled with your question.'
     },
     chat: {
@@ -255,7 +255,7 @@ export const T = {
       chips: ['Colours', 'Motifs', 'Text and logo', 'Layout', 'Foil and finishing'], none: 'No changes needed',
       more: 'What would you change? A deeper red, perhaps, or a smaller sprig of blossoms?',
       gotIt: 'Got it. Anything else you’d like to add?', done: 'That’s all',
-      askName: 'May I add your name to the feedback so Marketing can follow up?',
+      askName: 'May I add your name to the feedback so the Communications team can follow up?',
       hiName: name => `Thanks, ${name}! I’ve added your name to your feedback.`,
       saved: 'I’ve passed your comments on to the designer. Thanks for helping shape this year’s envelopes. Have a wonderful Tết!',
       savedNone: 'Thanks for voting. Wishing you a warm and happy Tết with the people you love!',
@@ -286,20 +286,20 @@ export const T = {
     feedback: { kick: 'Ideas and feedback', title: '<span class="nw">What shall</span> <span class="nw">we try</span> <em class="nw">next time?</em>', lead: 'Which act would you love to see again? Was there anything that made you uncomfortable? While the form is in the works, send your thoughts directly to Thanh Đoàn.', feats: [['Event feedback', 'What you enjoyed and what could be done differently.'], ['New ideas', 'Games, themes or activities to try.'], ['Polls', 'Help choose options for upcoming events.']] },
     design: {
       kick: 'Design on request', title: '<span class="nw">From the first invitation</span> <em class="nw">to lights up</em>',
-      lead: 'What would you like colleagues to remember about your event? Tell Marketing about it. While the request form is being prepared, message Thanh Đoàn to talk through your ideas.',
+      lead: 'What would you like colleagues to remember about your event? Tell the Communications team about it. While the request form is being prepared, message Thanh Đoàn to talk through your ideas.',
       feats: [['Event print', 'Backdrops, standees, invitations, envelopes and gifts.'], ['Digital', 'Banners, covers, profile frames and slides.'], ['Video and motion', 'Opening clips, recap videos and presentation effects.']],
       steps: [['Send a request', 'Describe the need, quantity and deadline.'], ['Discuss', 'Agree on the idea and the approach.'], ['Design', 'Review drafts and request changes.'], ['Hand over', 'Receive final files for print or posting.']], stepsTitle: 'Planned process'
     },
     contact: {
-      kick: 'Contact', title: '<span class="nw">Get in touch</span> <em class="nw">with Thanh Đoàn</em>',
-      lead: 'Picked an envelope or planning an event? Thanh Đoàn can help with print files, technical specifications and design requests.',
+      kick: 'Contact', title: '<span class="nw">Get in touch</span> <em class="nw">with us</em>',
+      lead: 'Picked an envelope or planning an event? We can help with print files, technical specifications and design requests.',
       email: 'Email', phone: 'Phone', zalo: 'Zalo', zaloBtn: 'Message on Zalo', mailBtn: 'Send an email', callBtn: 'Call',
       faqTitle: 'Frequently asked questions',
-      faq: [['How do I get print files?', 'Send Thanh Đoàn the design code, such as LX27 03, for the CMYK file and original vector artwork.'], ['Can I print the website image?', 'It’s for review only. Please use the official print file from Marketing.'], ['Where can I suggest changes to colours or text?', 'Rate the design and leave your suggestions in the chat that opens.']]
+      faq: [['How do I get print files?', 'Send Thanh Đoàn the design code, such as LX27 03, for the CMYK file and original vector artwork.'], ['Can I print the website image?', 'It’s for review only. Please use the official print file from the Communications team.'], ['Where can I suggest changes to colours or text?', 'Rate the design and leave your suggestions in the chat that opens.']]
     },
     flipHint: 'Tap to see how it works',
     soonText: 'We’re adding the finishing touches. See you soon!', planned: 'What to expect',
-    backHome: 'Back to home', contactAdmin: 'Contact Marketing',
+    backHome: 'Back to home', contactAdmin: 'Contact Communications',
     footer: { made: 'Designed and developed by', rights: 'All rights reserved.', demo: 'The envelopes are still under review. Final prints may differ from these previews.', admin: 'Feedback summary' },
     wishes: [
       'May you travel safely and always have someone waiting to welcome you home.',

@@ -1,4 +1,4 @@
-/* Phòng Marketing THTTEX | Sự kiện : điều hướng, nội dung, hiệu ứng, chấm sao, chat và nhạc nền */
+/* Truyền thông THTTEX | Sự kiện : điều hướng, nội dung, hiệu ứng, chấm sao, chat và nhạc nền */
 import { SITE, CONTACT, DESIGNS, GROUPS, MUSIC, ILLUS } from './config.js';
 import { T } from './i18n.js';
 import { createMusic } from './music.js';
@@ -612,7 +612,7 @@ function applyStatic() {
   $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
   $$('[data-th]').forEach(el => { el.innerHTML = t(el.dataset.th); });
   $('[data-t="siteShort"]').innerHTML = esc(SITE.name[lang]).replace(' | ', '<br>');
-  $('[data-t="eventsWord"]').textContent = lang === 'vi' ? 'Sự kiện' : 'Events'; $('#brandName').textContent = lang === 'vi' ? 'Phòng Marketing THTTEX' : 'THTTEX Marketing';
+  $('[data-t="eventsWord"]').textContent = lang === 'vi' ? 'Sự kiện' : 'Events'; $('#brandName').textContent = lang === 'vi' ? 'Truyền thông THTTEX' : 'THTTEX Communications';
   $('#noteIn').placeholder = t('lixi.notePh');
   $('.ghost').textContent = lang === 'vi' ? 'Lộc Xuân' : 'Good Fortune';
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
