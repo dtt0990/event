@@ -781,3 +781,84 @@ em{padding:.2em .02em .08em;-webkit-box-decoration-break:clone;box-decoration-br
   .sarrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .stage.is2d .sarrow{top:calc(min(64vh,540px) / 2)}
 }
+
+/* ===== Chữ thư pháp: Charm, phủ nhũ vàng, có chiều sâu và ánh gương chạy qua ===== */
+:root{--script:'Charm','Be Vietnam Pro',cursive;
+  --gold-foil:linear-gradient(172deg,#fff6d2 0%,#ffe08a 18%,#f6c14f 34%,#c98a22 50%,#ffe9a8 62%,#e2a83a 78%,#fff1c4 100%)}
+.bigtype h1.callig{font-family:var(--script);font-weight:700;text-transform:none;letter-spacing:0;line-height:1;padding:0;position:relative;text-shadow:none;color:transparent}
+.callig .cl{position:relative;display:block;width:max-content;max-width:100%;white-space:nowrap;
+  background:var(--gold-foil);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #b06a12) drop-shadow(0 4px 0 #8a2b0d) drop-shadow(0 6px 0 #5e0a0e);
+  padding:.12em .18em .18em .04em;margin:-.12em -.18em -.18em -.04em}
+.callig .c1{font-size:1.12em;line-height:1.05;transform:rotate(-4deg);transform-origin:left bottom}
+.callig .c2{font-size:.6em;line-height:1.15;margin-left:.55em;margin-top:-.08em}
+.callig .c2 .nw{display:inline}
+/* ánh gương lướt qua chữ */
+.callig .cl::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;white-space:nowrap;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,transparent 41%,rgba(255,252,235,.25) 45%,rgba(255,255,255,.78) 48.5%,rgba(255,248,220,.3) 52%,transparent 56%,transparent 100%);mix-blend-mode:screen;
+  background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:mirror 5.2s cubic-bezier(.45,.05,.3,1) 1.6s infinite}
+.callig .c2::after{animation-delay:1.9s}
+@keyframes mirror{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+/* nét bút viết ra khi mở trang */
+.callig .cl{animation:inkin 1.5s cubic-bezier(.6,.05,.25,1) both}
+.callig .c2{animation-delay:.45s}
+@keyframes inkin{from{clip-path:inset(-20% 100% -30% -10%);opacity:.2}to{clip-path:inset(-20% -20% -30% -10%);opacity:1}}
+/* lấp lánh quanh chữ */
+.callig .spk{position:absolute;width:22px;height:22px;pointer-events:none;background:radial-gradient(closest-side,#fff,rgba(255,236,170,.9) 30%,transparent 72%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  background-color:#fff3c4;animation:twinkle 2.8s ease-in-out infinite;opacity:0}
+.callig .s1{left:44%;top:6%;animation-delay:2.2s}
+.callig .s2{left:6%;top:54%;width:16px;height:16px;animation-delay:3.3s}
+.callig .s3{left:78%;top:70%;width:18px;height:18px;animation-delay:4.1s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+.bigtype .yr{font-family:'Be Vietnam Pro',sans-serif;margin-left:.2em;background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #7a1a0d)}
+@media(max-width:980px){.bigtype h1.callig{font-size:clamp(76px,22vw,150px)}.callig .c2{margin-left:.35em}}
+
+/* Chữ nhấn trong tiêu đề: nét thư pháp, nhũ đỏ cam có ánh sáng chạy chậm */
+.ptitle em,.shead h2 em,.shero h1 em,.ggroup h2 em{font-family:var(--script);font-weight:700;text-transform:none;letter-spacing:0;font-size:1.12em;line-height:1;
+  background:linear-gradient(100deg,#c8161f 0%,#e8452c 30%,#ff8a3d 48%,#ffd27a 52%,#ff8a3d 56%,#c8161f 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:inkshine 7s ease-in-out infinite;padding:.22em .12em .16em .04em}
+@keyframes inkshine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.board .ptitle em{background-image:linear-gradient(100deg,#b3121b,#e8452c 40%,#ffb347 50%,#e8452c 60%,#b3121b)}
+/* Tiêu đề nhỏ khác dùng thư pháp */
+.wish h3,.countdone,.foot h2{font-family:var(--script);font-weight:700;letter-spacing:0;text-transform:none}
+.wish h3{font-size:34px;line-height:1.2}
+.foot h2{font-size:clamp(30px,3.4vw,44px);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.callig .cl,.callig .cl::after,.callig .spk,.ptitle em,.shead h2 em,.shero h1 em{animation:none}}
+
+.bigtype{filter:drop-shadow(0 16px 22px rgba(60,0,6,.35))}
+
+/* ===== Trợ lý THTTEX: nút nổi, lời mời, nội dung tin nhắn ===== */
+.fab{position:fixed;right:22px;bottom:22px;z-index:54;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 8px;border-radius:999px;border:0;cursor:pointer;color:#fff6e8;font:700 15px var(--f);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),linear-gradient(135deg,#e8323a,#b3121b);box-shadow:0 1px 0 rgba(255,210,190,.6) inset,0 18px 34px -14px rgba(160,20,25,.85),0 0 0 4px rgba(255,236,200,.55);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.fab:hover{transform:translateY(-3px) scale(1.03)}
+.fab .fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#fff6cf,#f2c14e 50%,#c98a22);color:#7a0c14;box-shadow:0 4px 10px -4px rgba(90,20,0,.6)}
+.fab .fi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab .dot{position:absolute;top:6px;left:40px;width:12px;height:12px;border-radius:50%;background:#7cf09a;border:2px solid #b3121b;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,240,154,.7)}70%{box-shadow:0 0 0 10px rgba(124,240,154,0)}100%{box-shadow:0 0 0 0 rgba(124,240,154,0)}}
+.fab.off{opacity:0;pointer-events:none;transform:scale(.6)}
+.teaser{position:fixed;right:22px;bottom:92px;z-index:54;max-width:250px;padding:14px 38px 14px 16px;border-radius:20px 20px 6px 20px;background:#fffdf8;border:1px solid rgba(214,160,70,.45);box-shadow:0 20px 40px -18px rgba(150,40,20,.5);cursor:pointer;animation:rise .5s cubic-bezier(.2,.9,.3,1.2)}
+.teaser p{margin:0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.45}
+.teaser .tx{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.teaser .tx svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4}
+.chat[hidden]{display:none!important}
+.chat{z-index:56}
+.msg.bot b{color:var(--red2);font-weight:700}
+.msg.bot a{color:var(--red2);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(200,22,31,.35)}
+.msg.bot a:hover{text-decoration-color:currentColor}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mlinks .lk{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:#fff6e8;background:linear-gradient(180deg,#e8323a,#b3121b)}
+.mlinks .lk:nth-child(2){background:linear-gradient(180deg,#ffe08a,#f2b63a);color:#4a1206}
+.mlinks .lk:nth-child(3){background:#fff;color:var(--red2);border:1px solid rgba(214,160,70,.5)}
+.mlinks svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cchips{max-height:118px;overflow-y:auto}
+.cchips a{display:inline-flex;align-items:center;border:1px solid rgba(214,160,70,.45);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.cchips button,.cchips a{transition:transform .2s,background .2s}
+.cchips button:hover,.cchips a:hover{transform:translateY(-1px);background:#fff1dc}
+.cchips .alt{background:linear-gradient(180deg,#ffe38f,#f2b63a);color:#4a1206;border-color:#d8952a}
+.csep{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--mut);font-size:12px;font-weight:700}
+.csep::before,.csep::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.fab{right:14px;bottom:14px;height:54px;padding:0 8px}.fab .fl{display:none}.fab .dot{left:auto;right:6px}.teaser{right:14px;bottom:80px}}
