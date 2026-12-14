@@ -1,4 +1,4 @@
-# Phòng Marketing THTTEX | Sự kiện
+# Truyền thông THTTEX | Sự kiện
 
 Website sự kiện nội bộ mùa Tết Đinh Mùi 2027. Song ngữ Việt Anh, tiếng Việt mặc định.
 
