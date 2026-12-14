@@ -78,6 +78,19 @@ export const T = {
       local: 'Bản này đang hiển thị lượt chấm trên máy của bạn. Kết quả chung sẽ hiện khi web được nối kho dữ liệu.',
       live: 'Dữ liệu chung, cập nhật trực tiếp.'
     },
+    assist: {
+      title: 'Trợ lý THTTEX', status: 'Luôn sẵn sàng trả lời', fab: 'Hỏi trợ lý', open: 'Mở trợ lý THTTEX', ph: 'Nhập câu hỏi của bạn…',
+      teaser: 'Phân vân chưa biết chọn mẫu nào? Hỏi mình nhé!',
+      hello: 'Chào bạn! Mình là trợ lý của Phòng Marketing THTTEX. Bạn có thể hỏi mình về **13 mẫu bao lì xì**, nhờ gợi ý mẫu theo người nhận, xem cách dùng web, lịch Tết, phong tục hay xin một lời chúc. Bạn muốn bắt đầu từ đâu?',
+      start: ['Gợi ý mẫu tặng khách hàng', 'Mẫu nào đang dẫn đầu?', 'Còn bao nhiêu ngày đến Tết?', 'Cho mình một lời chúc', 'Bạn làm được gì?'],
+      after: ['Gợi ý mẫu cho mình', 'Cho mình một lời chúc', 'Liên hệ admin'],
+      afterRate: 'Bạn còn muốn hỏi gì về các mẫu, lịch Tết hay cách dùng web không? Cứ nhắn mình nhé.',
+      other: 'Hỏi câu khác', sendAdmin: 'Gửi câu hỏi cho admin', sendThis: 'Gửi câu này cho admin', cancel: 'Thôi, không gửi',
+      zalo: 'Nhắn Zalo', mail: 'Gửi email', call: 'Gọi điện',
+      askName: 'Bạn cho mình xin tên để anh Thanh Đoàn tiện phản hồi nhé. Bạn có thể bỏ qua nếu không muốn để tên.', noName: 'Không để tên',
+      sent: name => `Mình đã chuyển câu hỏi${name ? ' của ' + name : ''} tới anh Thanh Đoàn, Phòng Marketing. Câu trả lời chính xác sẽ được cập nhật sớm nhất. Nếu cần gấp, bạn nhắn Zalo **0986 164 209** hoặc gửi email để được phản hồi trực tiếp.`,
+      notSent: 'Bản này chưa nối được kho dữ liệu nên mình chưa gửi được. Bạn nhắn Zalo hoặc gửi email trực tiếp cho anh Thanh Đoàn giúp mình nhé, nội dung đã được điền sẵn trong email.'
+    },
     chat: {
       title: 'Trợ lý THTTEX', status: 'Trực tuyến',
       thanks: (n, name) => `Cảm ơn bạn đã dành ${n} sao cho mẫu ${name}!`,
@@ -221,6 +234,19 @@ export const T = {
       rank: 'Rank', design: 'Design', score: 'Score', dist: 'Distribution', rateNow: 'Rate it',
       local: 'This copy shows ratings saved on your device. Shared results appear once the site is connected to a data store.',
       live: 'Shared data, updated live.'
+    },
+    assist: {
+      title: 'THTTEX Assistant', status: 'Here to help', fab: 'Ask me', open: 'Open the THTTEX assistant', ph: 'Type your question…',
+      teaser: 'Not sure which design to pick? Ask me!',
+      hello: 'Hello! I am the THTTEX Marketing assistant. Ask me about the **13 envelope designs**, get a suggestion for whoever you are giving to, learn how the site works, check Tết dates and customs, or ask for a wish. Where shall we start?',
+      start: ['Suggest a design for clients', 'Which design is leading?', 'How many days until Tết?', 'Give me a wish', 'What can you do?'],
+      after: ['Suggest a design', 'Give me a wish', 'Contact the admin'],
+      afterRate: 'Anything else about the designs, Tết dates or the site? Just ask.',
+      other: 'Ask something else', sendAdmin: 'Send my question to the admin', sendThis: 'Send this to the admin', cancel: 'Never mind',
+      zalo: 'Zalo', mail: 'Email', call: 'Call',
+      askName: 'May I have your name so Thanh Đoàn can reply? You can skip this if you prefer.', noName: 'Skip',
+      sent: name => `I have passed your question${name ? ', ' + name + ',' : ''} to Thanh Đoàn in Marketing. An accurate answer will follow as soon as possible. If it is urgent, message Zalo **0986 164 209** or send an email for a direct reply.`,
+      notSent: 'This copy is not connected to the data store, so I could not send it. Please message Thanh Đoàn on Zalo or by email; the email is pre-filled with your question.'
     },
     chat: {
       title: 'THTTEX assistant', status: 'Online',

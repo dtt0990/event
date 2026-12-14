@@ -4,6 +4,7 @@ import { T } from './i18n.js';
 import { createMusic } from './music.js';
 import { createStore } from './store.js';
 import { autoTypeset } from './typeset.js';
+import { createBrain } from './brain.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,7 +40,10 @@ const I = {
   lantern: '<path d="M12 2v2"/><rect x="9" y="4" width="6" height="2" rx="1"/><ellipse cx="12" cy="12" rx="6" ry="6"/><path d="M12 6v12M8 8c-1 3-1 5 0 8M16 8c1 3 1 5 0 8"/><rect x="9" y="18" width="6" height="2" rx="1"/><path d="M12 20v2"/>',
   branch: '<path d="M4 20c4-4 8-10 16-14"/><circle cx="9" cy="14" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="18" cy="13" r="1.6"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
-  send: '<path d="M4 12l16-8-6 16-3-6z"/>'
+  send: '<path d="M4 12l16-8-6 16-3-6z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 /* Hình minh họa: dùng ảnh trong assets/illus khi đã có, nếu chưa có thì hiện huy hiệu 3D */
@@ -166,7 +170,7 @@ function renderHome() {
     <canvas class="fx" id="fx"></canvas>
     <div class="lanterns">${lantern('lg1')}${lantern('lg2')}${lantern('lg3')}</div>
     <p class="kick">${esc(H.kick)}</p>
-    <div class="bigtype"><h1>${esc(H.big1)}<span class="l2">${H.big2}</span></h1><span class="yr">${esc(H.year)}</span></div>
+    <div class="bigtype"><h1 class="callig" aria-label="${esc(H.big1)} ${esc(H.big2.replace(/<[^>]+>/g, ''))}"><span class="cl c1" data-t="${esc(H.big1)}">${esc(H.big1)}</span><span class="cl c2" data-t="${esc(H.big2.replace(/<[^>]+>/g, ''))}">${H.big2}</span><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i></h1><span class="yr">${esc(H.year)}</span></div>
     <div class="hstage" id="hstage"></div>
     <div class="hbottom">
       <p class="lead">${esc(H.lead)}</p>
@@ -427,47 +431,131 @@ async function downloadSummary() {
 }
 
 /* ---------- Chat tư vấn viên ---------- */
-let chatEl = null;
-function openChat(D, stars) {
-  chatEl?.remove();
-  const C = T[lang].chat, req = []; let stage = 'ask', name = LS.get('thttex-ev-name', '');
-  chatEl = document.createElement('section'); chatEl.className = 'chat'; chatEl.setAttribute('role', 'dialog'); chatEl.setAttribute('aria-label', C.title);
-  chatEl.innerHTML = `<header class="chead"><span class="av"><img src="assets/brand/logo-thttex.png" alt=""></span><div><b>${esc(C.title)}</b><small><i></i>${esc(C.status)}</small></div><button aria-label="${esc(C.close)}" data-x>${svg('x')}</button></header>
-    <div class="cbody" aria-live="polite"></div><div class="cchips"></div><form class="cform"><input type="text" maxlength="400" autocomplete="off" placeholder="${esc(C.ph)}" aria-label="${esc(C.ph)}"><button aria-label="${esc(C.send)}">${svg('send')}</button></form>`;
-  $('#overlays').append(chatEl);
-  const body = chatEl.querySelector('.cbody'), chips = chatEl.querySelector('.cchips'), form = chatEl.querySelector('form'), input = form.querySelector('input');
-  const add = (txt, who) => { const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = txt; body.append(m); body.scrollTop = body.scrollHeight; };
-  const bot = (txt, delay = 700) => new Promise(r => { const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; body.append(ty); body.scrollTop = body.scrollHeight; setTimeout(() => { ty.remove(); add(txt, 'bot'); r(); }, reduce ? 0 : delay); });
-  const setChips = list => { chips.innerHTML = list.map(([k, v, alt]) => `<button type="button" data-k="${esc(k)}" class="${alt ? 'alt' : ''}">${esc(v)}</button>`).join(''); };
-  const summaryText = () => `${D.code} | ${D.name[lang]} | ${stars}/5${req.length ? '\n' + req.join('\n') : ''}${name ? '\n' + name : ''}`;
-  async function finish() {
-    setChips([]); form.hidden = true;
-    const ok = await store.saveFeedback({ design: D.id, code: D.code, designName: D.name.vi, stars, requests: req, name, lang });
-    if (ok || !req.length) { await bot(req.length ? C.saved : C.savedNone); }
-    else { await bot(C.offline); setChips([['copy', C.copy, 1]]); }
-    if (adminRows) renderAdmin();
-  }
-  async function afterRequest() { stage = 'more'; await bot(C.gotIt); setChips([['done', C.done, 1]]); input.placeholder = C.ph; }
-  async function askName() {
-    if (name) { await bot(C.hiName(name)); return finish(); }
-    stage = 'name'; setChips([]); await bot(C.askName); input.placeholder = C.namePh; input.focus();
-  }
-  chips.addEventListener('click', async e => {
-    const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
-    if (k === 'copy') { try { await navigator.clipboard.writeText(summaryText()); b.textContent = C.copied; } catch {} return; }
-    if (k === 'none') { add(b.textContent, 'me'); setChips([]); return finish(); }
-    if (k === 'done') { add(b.textContent, 'me'); setChips([]); return askName(); }
-    add(b.textContent, 'me'); req.push(b.textContent); setChips([]); stage = 'detail'; await bot(C.more); input.focus();
-  });
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); const v = input.value.trim(); if (!v) return; input.value = ''; add(v, 'me');
-    if (stage === 'name') { name = v.slice(0, 60); LS.set('thttex-ev-name', name); input.placeholder = C.ph; return finish(); }
-    if (stage === 'detail' && req.length) req[req.length - 1] += ': ' + v; else req.push(v);
-    setChips([]); afterRequest();
-  });
-  chatEl.querySelector('[data-x]').addEventListener('click', () => { chatEl.remove(); chatEl = null; });
-  (async () => { await bot(C.thanks(stars, D.name[lang]), 400); await bot(C.ask); setChips([...C.chips.map(c => [c, c]), ['none', C.none, 1]]); })();
+/* ---------- Trợ lý THTTEX: khung chat nổi, hỏi đáp theo kho tri thức, nhận góp ý sau khi chấm sao ---------- */
+let chatEl = null, brain = null, chat = null;
+const ZALO = `https://zalo.me/${CONTACT.zalo}`, TEL = `tel:${CONTACT.zalo}`;
+const mailHref = q => `mailto:${CONTACT.email}?subject=${encodeURIComponent('Câu hỏi từ web sự kiện THTTEX')}&body=${encodeURIComponent(q || '')}`;
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(#([a-z0-9-]+)\)/g, '<a href="#$2" data-go>$1</a>').replace(/\n/g, '<br>');
+function getBrain() {
+  if (!brain) brain = createBrain({ DESIGNS, GROUPS, CONTACT, SITE, T, stats: () => store.summary(DESIGNS.map(d => d.id)), mine: () => store.mine() });
+  return brain;
 }
+function ensureChat() {
+  if (chat && chatEl?.isConnected) return chat;
+  const A = () => T[lang].assist, C = () => T[lang].chat;
+  chatEl = document.createElement('section'); chatEl.className = 'chat'; chatEl.hidden = true; chatEl.setAttribute('role', 'dialog'); chatEl.setAttribute('aria-label', A().title);
+  chatEl.innerHTML = `<header class="chead"><span class="av"><img src="assets/brand/logo-thttex.png" alt=""></span><div><b data-a="title"></b><small><i></i><span data-a="status"></span></small></div><button aria-label="${esc(C().close)}" data-x>${svg('x')}</button></header>
+    <div class="cbody" aria-live="polite"></div><div class="cchips"></div><form class="cform"><input type="text" maxlength="500" autocomplete="off" enterkeyhint="send"><button aria-label="${esc(C().send)}">${svg('send')}</button></form>`;
+  $('#overlays').append(chatEl);
+  const body = chatEl.querySelector('.cbody'), chipsEl = chatEl.querySelector('.cchips'), form = chatEl.querySelector('form'), input = form.querySelector('input');
+  const st = { mode: 'assist', handler: null, pendingQ: '', name: LS.get('thttex-ev-name', ''), greeted: false };
+  const relabel = () => { chatEl.querySelector('[data-a=title]').textContent = A().title; chatEl.querySelector('[data-a=status]').textContent = A().status; input.placeholder = A().ph; input.setAttribute('aria-label', A().ph); };
+  relabel();
+  const scroll = () => { body.scrollTop = body.scrollHeight; };
+  const add = (txt, who, html) => { const m = document.createElement('div'); m.className = 'msg ' + who; if (html) m.innerHTML = html; else m.textContent = txt; body.append(m); scroll(); return m; };
+  const bot = (txt, opt = {}) => new Promise(r => {
+    const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; body.append(ty); scroll();
+    const delay = reduce ? 0 : opt.delay ?? Math.min(1100, 350 + String(txt).length * 4);
+    setTimeout(() => { ty.remove(); const m = add(txt, 'bot', rich(txt)); if (opt.links?.length) m.insertAdjacentHTML('beforeend', `<div class="mlinks">${opt.links.join('')}</div>`); r(m); }, delay);
+  });
+  const setChips = list => { chipsEl.innerHTML = (list || []).map(c => typeof c === 'string' ? `<button type="button" data-say="${esc(c)}">${esc(c)}</button>` : c.href ? `<a class="${c.alt ? 'alt' : ''}" href="${esc(c.href)}" ${c.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(c.label)}</a>` : `<button type="button" data-k="${esc(c.k)}" class="${c.alt ? 'alt' : ''}">${esc(c.label)}</button>`).join(''); };
+  const linkBtn = (k, q) => { const L = A(); return k === 'zalo' ? `<a class="lk" href="${ZALO}" target="_blank" rel="noopener">${svg('chat')}${esc(L.zalo)}</a>` : k === 'mail' ? `<a class="lk" href="${mailHref(q)}">${svg('mail')}${esc(L.mail)}</a>` : `<a class="lk" href="${TEL}">${svg('phone')}${esc(L.call)}</a>`; };
+
+  async function sendToAdmin(q) {
+    const L = A(); st.mode = 'assist'; setChips([]);
+    const ok = await store.saveFeedback({ design: 'hoi-dap', code: 'HỎI ĐÁP', designName: 'Câu hỏi qua trợ lý', stars: '', requests: [q], name: st.name, lang });
+    if (ok) await bot(L.sent(st.name), { links: [linkBtn('zalo'), linkBtn('mail', q)] });
+    else await bot(L.notSent, { links: [linkBtn('zalo'), linkBtn('mail', q)] });
+    setChips(L.after);
+  }
+  async function askNameThen(q) {
+    if (st.name) return sendToAdmin(q);
+    st.mode = 'askname'; st.pendingQ = q; await bot(A().askName); input.placeholder = C().namePh; setChips([{ k: 'noname', label: A().noName, alt: 1 }]); input.focus();
+  }
+  async function answer(q) {
+    const r = getBrain().reply(q, lang); setChips([]);
+    const links = (r.links || []).map(k => linkBtn(k, q));
+    await bot(r.text, { links });
+    const L = T[r.lang].assist;
+    if (r.escalate === 'compose') { st.mode = 'compose'; input.focus(); setChips([{ k: 'cancel', label: L.cancel }]); return; }
+    if (r.escalate === 'offer') { st.pendingQ = q; setChips([{ k: 'send', label: L.sendAdmin, alt: 1 }, { href: ZALO, label: L.zalo }, { href: mailHref(q), label: L.mail }, L.other]); return; }
+    if (r.escalate) { st.pendingQ = q; setChips([...(r.chips || []).slice(0, 2), { k: 'send', label: L.sendThis, alt: 1 }]); return; }
+    setChips(r.chips && r.chips.length ? r.chips : L.after);
+  }
+  async function onUser(v) {
+    add(v, 'me');
+    if (st.handler) return st.handler(v);
+    if (st.mode === 'askname') { st.name = v.slice(0, 60); LS.set('thttex-ev-name', st.name); input.placeholder = A().ph; return sendToAdmin(st.pendingQ); }
+    if (st.mode === 'compose') { st.mode = 'assist'; return askNameThen(v); }
+    return answer(v);
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (!v) return; input.value = ''; onUser(v); });
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.say) return onUser(b.dataset.say);
+    const k = b.dataset.k;
+    if (k === 'send') { add(b.textContent, 'me'); return askNameThen(st.pendingQ); }
+    if (k === 'noname') { add(b.textContent, 'me'); st.name = ''; input.placeholder = A().ph; return sendToAdmin(st.pendingQ); }
+    if (k === 'cancel') { add(b.textContent, 'me'); st.mode = 'assist'; setChips(A().after); return; }
+    st.chipHandler?.(k, b);
+  });
+  body.addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (a && innerWidth < 700) setTimeout(() => hideChat(), 120); });
+  chatEl.querySelector('[data-x]').addEventListener('click', hideChat);
+  chat = { el: chatEl, body, add, bot, setChips, st, input, relabel, answer,
+    async greet() { if (st.greeted) return; st.greeted = true; const L = A(); await bot(L.hello, { delay: 300 }); setChips(L.start); } };
+  return chat;
+}
+function showChat() { const c = ensureChat(); c.relabel(); c.el.hidden = false; $('#fab')?.classList.add('off'); $('#teaser')?.remove(); if (route.view === 'lixi' && route.sub === 'stage') getBrain().ctx.design = curIdx; if (innerWidth > 700) setTimeout(() => c.input.focus(), 200); return c; }
+function hideChat() { if (chatEl) chatEl.hidden = true; $('#fab')?.classList.remove('off'); }
+function openAssistant() { const c = showChat(); c.greet(); }
+
+/* Sau khi chấm sao: cảm ơn, hỏi điều muốn chỉnh, ghi nhận, xin tên, gửi về admin; xong thì quay lại hỏi đáp */
+function openChat(D, stars) {
+  const c = showChat(), C = T[lang].chat, req = []; let stage = 'ask';
+  c.st.greeted = true; c.st.mode = 'rate';
+  if (c.body.children.length) c.body.insertAdjacentHTML('beforeend', `<div class="csep"><span>${esc(D.code)} · ${stars} ★</span></div>`);
+  const summaryText = () => `${D.code} | ${D.name[lang]} | ${stars}/5${req.length ? '\n' + req.join('\n') : ''}${c.st.name ? '\n' + c.st.name : ''}`;
+  const done = () => { c.st.handler = null; c.st.chipHandler = null; c.st.mode = 'assist'; c.input.placeholder = T[lang].assist.ph; };
+  async function finish() {
+    c.setChips([]);
+    const ok = await store.saveFeedback({ design: D.id, code: D.code, designName: D.name.vi, stars, requests: req, name: c.st.name, lang });
+    if (ok || !req.length) await c.bot(req.length ? C.saved : C.savedNone);
+    else { await c.bot(C.offline); c.setChips([{ k: 'copy', label: C.copy, alt: 1 }]); }
+    if (adminRows) renderAdmin();
+    done(); if (ok || !req.length) { await c.bot(T[lang].assist.afterRate, { delay: 500 }); c.setChips(T[lang].assist.start); }
+  }
+  async function afterRequest() { stage = 'more'; await c.bot(C.gotIt); c.setChips([{ k: 'done', label: C.done, alt: 1 }]); c.input.placeholder = C.ph; }
+  async function askName() {
+    if (c.st.name) { await c.bot(C.hiName(c.st.name)); return finish(); }
+    stage = 'name'; c.setChips([]); await c.bot(C.askName); c.input.placeholder = C.namePh; c.input.focus();
+  }
+  c.st.chipHandler = async (k, b) => {
+    if (k === 'copy') { try { await navigator.clipboard.writeText(summaryText()); b.textContent = C.copied; } catch {} return; }
+    if (k === 'none') { c.add(b.textContent, 'me'); c.setChips([]); return finish(); }
+    if (k === 'done') { c.add(b.textContent, 'me'); c.setChips([]); return askName(); }
+    if (k.startsWith('opt:')) { c.add(b.textContent, 'me'); req.push(b.textContent); c.setChips([]); stage = 'detail'; await c.bot(C.more); c.input.focus(); }
+  };
+  c.st.handler = async v => {
+    if (stage === 'name') { c.st.name = v.slice(0, 60); LS.set('thttex-ev-name', c.st.name); c.input.placeholder = T[lang].assist.ph; return finish(); }
+    if (stage === 'detail' && req.length) req[req.length - 1] += ': ' + v; else req.push(v);
+    c.setChips([]); afterRequest();
+  };
+  (async () => { await c.bot(C.thanks(stars, D.name[lang]), { delay: 400 }); await c.bot(C.ask); c.setChips([...C.chips.map((x, i) => ({ k: 'opt:' + i, label: x })), { k: 'none', label: C.none, alt: 1 }]); })();
+}
+
+/* Nút trợ lý nổi và lời mời nhỏ lần đầu ghé */
+(() => {
+  const fab = document.createElement('button'); fab.id = 'fab'; fab.className = 'fab'; fab.type = 'button';
+  const paint = () => { const A = T[lang].assist; fab.setAttribute('aria-label', A.open); fab.innerHTML = `<span class="fi">${svg('chat')}</span><span class="fl">${esc(A.fab)}</span><i class="dot"></i>`; };
+  paint(); document.body.append(fab); fab.addEventListener('click', openAssistant);
+  addEventListener('langchange', () => { paint(); if (chat) chat.relabel(); });
+  if (!sessionStorage.getItem('thttex-teaser')) setTimeout(() => {
+    if (chatEl && !chatEl.hidden) return; sessionStorage.setItem('thttex-teaser', '1');
+    const t = document.createElement('div'); t.id = 'teaser'; t.className = 'teaser'; t.innerHTML = `<button type="button" class="tx" aria-label="${esc(T[lang].chat.close)}">${svg('x')}</button><p>${esc(T[lang].assist.teaser)}</p>`;
+    document.body.append(t); t.addEventListener('click', e => { t.remove(); if (!e.target.closest('.tx')) openAssistant(); });
+    setTimeout(() => t.remove(), 12000);
+  }, 6000);
+})();
 
 /* ---------- Sự kiện bao lì xì ---------- */
 $('#open').addEventListener('click', () => viewer?.toggleOpen());
@@ -537,7 +625,7 @@ function renderView(v) {
   if (v === 'home') renderHome(); else if (v === 'game') renderGame(); else if (v === 'contact') renderContact(); else if (v !== 'lixi') renderSoon(v);
   revealAll();
 }
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang === lang) return; lang = b.dataset.lang; LS.set('thttex-ev-lang', lang); renderAll(); }));
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang === lang) return; lang = b.dataset.lang; LS.set('thttex-ev-lang', lang); renderAll(); dispatchEvent(new Event('langchange')); }));
 
 const rvObs = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); rvObs.unobserve(x.target); } }), { threshold: .1 });
 function revealAll() { $$('.rv:not(.in)').forEach(el => rvObs.observe(el)); }
@@ -573,7 +661,7 @@ document.fonts?.ready.then(() => { viewer?.drawCard(); heroViewer?.drawCard(); }
 /* Chữ chống ngắt giữa từ, và tiêu đề lớn tự thu nhỏ khi một cụm dài hơn khung */
 autoTypeset();
 const fitTitles = () => {
-  for (const h of document.querySelectorAll('.ptitle,.shead h2,.shero h1,.ggroup h2,.bigtype h1')) {
+  for (const h of document.querySelectorAll('.ptitle,.shead h2,.shero h1,.ggroup h2,.bigtype h1 .cl')) {
     if (!h.offsetParent) continue; h.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(h).fontSize), min = fs * .55, guard = 0;
     while (h.scrollWidth > h.clientWidth + 1 && fs > min && guard++ < 40) { fs -= 2; h.style.fontSize = fs + 'px'; }
